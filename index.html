@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiba Tahir | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables & Global Styles */
+        :root {
+            --bg-dark: #0a0510;
+            --primary-pink: #ff7eb3;
+            --primary-purple: #8e2de2;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            /* Ambient glowing orbs */
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(142, 45, 226, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 60%, rgba(255, 126, 179, 0.15), transparent 25%);
+            background-attachment: fixed;
+        }
+
+        /* Typography */
+        h1, h2, h3 { color: #fff; }
+        h2 { font-size: 2rem; margin-bottom: 2rem; text-align: center; }
+        .gradient-text {
+            background: linear-gradient(to right, var(--primary-pink), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism Reusable Class */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px); /* Safari support */
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        
+        .glass:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-5px);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(10, 5, 16, 0.7);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        nav .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: 1px;}
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav a { color: var(--text-muted); text-decoration: none; font-weight: 400; transition: color 0.3s; }
+        nav a:hover { color: var(--primary-pink); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: white;}
+
+        /* Sections */
+        section {
+            padding: 6rem 5% 4rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        #home {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .profile-img {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-purple));
+            padding: 4px;
+            box-shadow: 0 0 30px rgba(255, 126, 179, 0.4);
+            animation: float 4s ease-in-out infinite;
+        }
+        .profile-img img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #000;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .roles {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-top: 1rem;
+        }
+
+        /* Grids */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .skill-tag {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            background: rgba(142, 45, 226, 0.1);
+            border: 1px solid rgba(142, 45, 226, 0.3);
+            color: var(--text-main);
+            font-weight: 400;
+            transition: 0.3s;
+        }
+        .skill-tag:hover {
+            background: linear-gradient(to right, var(--primary-pink), var(--primary-purple));
+            border-color: transparent;
+            box-shadow: 0 0 15px rgba(255, 126, 179, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Timeline / Cards Setup */
+        .card-content h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .card-content p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+        .date { font-size: 0.85rem; color: var(--primary-pink); margin-bottom: 0.5rem; display: block;}
+
+        /* Contact Section */
+        .contact-info {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Scroll Animation Classes */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile First / Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                position: absolute;
+                top: 70px; right: 0;
+                width: 100%;
+                background: rgba(10, 5, 16, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--glass-border);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                z-index: 999;
+            }
+            nav ul.active { transform: translateY(0); }
+            .menu-toggle { display: block; }
+            section { padding: 5rem 5% 3rem; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><span class="gradient-text">Hiba</span> Tahir</div>
+        <div class="menu-toggle" id="mobile-menu">☰</div>
+        <ul id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hidden">
+        <div class="profile-img">
+            <img src="NEW1.PNG" alt="Hiba Tahir Silhouette">
+        </div>
+        <h1 style="font-size: 3rem;">Hi, I'm <span class="gradient-text">Hiba Tahir</span></h1>
+        <p class="roles">BSCS Student | SEO Specialist | Virtual Assistant | Designer</p>
+    </section>
+
+    <section id="about" class="hidden">
+        <h2>About <span class="gradient-text">Me</span></h2>
+        <div class="glass" style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p style="line-height: 1.8; color: var(--text-muted); font-size: 1.1rem;">
+                I am a dedicated Computer Science student with a deep-rooted passion for technology, design, and continuous learning. 
+                By merging my technical foundation in CS with creative graphic design and strategic SEO, I strive to build holistic digital solutions. 
+                Whether I'm managing tasks as a virtual assistant or designing modern interfaces, my goal is to deliver impactful, pixel-perfect results.
+            </p>
+        </div>
+    </section>
+
+    <section id="education" class="hidden">
+        <h2>My <span class="gradient-text">Education</span></h2>
+        <div class="grid-container">
+            <div class="glass card-content">
+                <span class="date">Ongoing</span>
+                <h3>ILMA University</h3>
+                <p>Bachelor of Science in Computer Science (BSCS).</p>
+            </div>
+            <div class="glass card-content">
+                <span class="date">Intermediate</span>
+                <h3>Khatoon e Pakistan GDC</h3>
+                <p>Focused on foundational sciences and mathematics.</p>
+            </div>
+            <div class="glass card-content">
+                <span class="date">Matriculation</span>
+                <h3>Allied School</h3>
+                <p>Completed matriculation with high academic distinction.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="hidden">
+        <h2>Core <span class="gradient-text">Skills</span></h2>
+        <div class="skills-container">
+            <div class="skill-tag">Graphic Designing</div>
+            <div class="skill-tag">Search Engine Optimization (SEO)</div>
+            <div class="skill-tag">Effective Communication</div>
+            <div class="skill-tag">Critical Thinking</div>
+            <div class="skill-tag">Task Handling</div>
+            <div class="skill-tag">Virtual Assistance</div>
+            <div class="skill-tag">UI/UX Concept Design</div>
+        </div>
+    </section>
+
+    <section id="experience" class="hidden">
+        <h2>Work <span class="gradient-text">Experience</span></h2>
+        <div class="grid-container">
+            <div class="glass card-content">
+                <h3>Virtual Assistant</h3>
+                <span class="date">Propstar Technologies</span>
+                <p>Managed administrative tasks, streamlined digital communications, and assisted in day-to-day operations.</p>
+            </div>
+            <div class="glass card-content">
+                <h3>SEO Specialist</h3>
+                <span class="date">Convex Digital Solutions</span>
+                <p>Optimized web content, improved search rankings, and tracked analytics to increase organic traffic.</p>
+            </div>
+            <div class="glass card-content">
+                <h3>Video Editing & Teaching</h3>
+                <span class="date">The Limitless Learners</span>
+                <p>Created engaging educational videos and facilitated learning experiences for students.</p>
+            </div>
+            <div class="glass card-content">
+                <h3>Sales Executive</h3>
+                <span class="date">Epoch Communication</span>
+                <p>Handled client communications, pitched solutions, and maintained CRM for business growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications" class="hidden">
+        <h2>Licenses & <span class="gradient-text">Certifications</span></h2>
+        <div class="grid-container" style="max-width: 800px;">
+            <div class="glass card-content" style="text-align: center;">
+                <h3>DigiSkills</h3>
+                <p>Completed comprehensive training in digital marketing and freelancing.</p>
+            </div>
+            <div class="glass card-content" style="text-align: center;">
+                <h3>Accenture</h3>
+                <p>Professional certification in digital skills and modern workspace productivity.</p>
+            </div>
+            <div class="glass card-content" style="text-align: center;">
+                <h3>Coursera</h3>
+                <p>Various certifications focusing on tech, SEO, and graphic design fundamentals.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="hidden">
+        <h2>Get In <span class="gradient-text">Touch</span></h2>
+        <div class="glass contact-info" style="max-width: 600px; margin: 0 auto; padding: 3rem;">
+            <div class="contact-item">
+                <span style="font-size: 1.5rem;">📍</span>
+                <p>Karachi, Sindh, Pakistan</p>
+            </div>
+            <div class="contact-item">
+                <span style="font-size: 1.5rem;">📧</span>
+                <p>hiba.tahir@example.com</p>
+            </div>
+            <div class="contact-item">
+                <span style="font-size: 1.5rem;">📞</span>
+                <p>+92 336 0372735</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        const links = navLinks.querySelectorAll('a');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when a link is clicked
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll Animation (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target); // Optional: animate only once
+                }
+            });
+        }, observerOptions);
+
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
